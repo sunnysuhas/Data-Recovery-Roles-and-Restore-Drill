@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 6: Booking Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Booking Management</h1>
+      <p class="subtitle">Task 6: Data Recovery, Roles and Restore Drill</p>
+    </div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-badge" class="badge"></span>
+      <button id="logout-btn" class="btn btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <section id="login-section" class="card login-card">
+      <h2>Sign In</h2>
+      <p class="muted">Enter your username and password to manage bookings.</p>
+      <form id="login-form">
+        <label>
+          Username
+          <input type="text" id="login-username" required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p id="login-error" class="error hidden"></p>
+      </form>
+    </section>
+
+    <!-- App View -->
+    <section id="app-section" class="hidden">
+      <div id="status-banner" class="banner hidden"></div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Create Booking</h2>
+          <form id="booking-form">
+            <label>
+              Customer Name
+              <input type="text" id="customer-name" placeholder="e.g. Ali Khan" required />
+            </label>
+            <label>
+              Phone Number
+              <input type="text" id="customer-phone" placeholder="e.g. 555-0101" required />
+            </label>
+            <label>
+              Service
+              <input type="text" id="booking-service" placeholder="e.g. Consultation" required />
+            </label>
+            <label>
+              Slot Time
+              <input type="datetime-local" id="booking-slot" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Book Slot</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 id="bookings-title">Active Bookings</h2>
+            <div class="actions">
+              <button id="toggle-archived-btn" class="btn btn-secondary hidden">View Archived</button>
+              <button id="refresh-bookings-btn" class="btn btn-secondary">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Service</th>
+                  <th>Slot</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Owner Activity Log -->
+      <section id="activity-section" class="card hidden">
+        <div class="card-header">
+          <h2>Activity Log (Owner Only)</h2>
+          <button id="refresh-logs-btn" class="btn btn-secondary">Refresh Log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Booking ID</th>
+                <th>Details</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="logs-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

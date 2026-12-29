@@ -1,0 +1,24 @@
+{
+  "name": "torodo-full-stack-development-task-6",
+  "version": "1.0.0",
+  "description": "> **For your certificate you only need the steps in START-HERE.md.** This file describes the full version. It is optional.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node tools/seed.js",
+    "backup": "node tools/backup.js",
+    "restore": "node tools/restore.js",
+    "drill": "node tools/restore-drill.js",
+    "test": "node tests/authz.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0"
+  }
+}
